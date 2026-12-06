@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAM LOVE GALAXY 💗</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#03010b;color:white;font-family:Arial,sans-serif;overflow:hidden}
+button{cursor:pointer;font-family:inherit}
+
+#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+
+.title{position:fixed;top:8%;width:100%;text-align:center;z-index:2}
+.title h1{font-size:clamp(32px,7vw,55px);letter-spacing:8px;color:#ffb6df;text-shadow:0 0 20px #ff3ca6}
+.title p{color:#ffcce8;margin-top:12px;font-size:14px}
+.hint{position:fixed;top:19%;width:100%;text-align:center;font-size:10px;color:#dba2ca;letter-spacing:3px;z-index:2}
+
+button{padding:12px 18px;border-radius:30px;border:1px solid pink;background:linear-gradient(135deg,#692052,#35123d);color:white;box-shadow:0 0 15px #ff4db855;font-size:13px;transition:.25s}
+button:hover{background:#a52a70;box-shadow:0 0 25px #ff4dbb;transform:translateY(-2px)}
+
+.buttons{position:fixed;bottom:9%;width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;z-index:5;padding:10px}
+.footer{position:fixed;bottom:3%;width:100%;text-align:center;color:pink;font-size:10px;letter-spacing:3px;z-index:2}
+
+.musicBox{position:fixed;top:15px;right:15px;z-index:8;width:180px;padding:12px;border:1px solid #ff8bd9;border-radius:16px;background:#230a2acc;box-shadow:0 0 20px #ff4db855;text-align:center;backdrop-filter:blur(10px)}
+.volumeArea{margin-top:5px;text-align:left;font-size:11px;color:#ffcce8}
+.volumeTop{display:flex;justify-content:space-between;margin-bottom:5px}
+#volumeSlider{width:100%;accent-color:#ff75c8}
+#musicStatusTop{font-size:11px;color:#ffb6df;margin-bottom:8px;line-height:1.5}
+
+.letter{display:none;position:fixed;z-index:30;top:50%;left:50%;transform:translate(-50%,-50%);width:88%;max-width:430px;max-height:82vh;overflow:auto;background:radial-gradient(circle at top,#64265a,#240d2b 70%);border:1px solid pink;box-shadow:0 0 40px #ff4db8;border-radius:25px;padding:30px 25px;text-align:center;line-height:2}
+.letter.show{display:block;animation:appear .5s ease}
+.letter h2{color:#ffb6df;margin-bottom:15px}
+.letter p{white-space:pre-line;font-size:14px;color:#ffe6f5}
+.letter button{margin-top:20px}
+
+@keyframes appear{
+from{opacity:0;transform:translate(-50%,-45%) scale(.8)}
+to{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+
+.orbit-menu{position:fixed;width:340px;height:340px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;display:none}
+.orbit-menu.active{display:block}
+.orbit-ring{position:absolute;inset:0;border:1px solid #ff82dc66;border-radius:50%;box-shadow:0 0 18px #ff4dbb33,inset 0 0 18px #ff4dbb22;animation:ringPulse 3s infinite alternate}
+.orbit-ring:before{content:"";position:absolute;inset:18px;border:1px dashed #ffb4e64d;border-radius:50%}
+@keyframes ringPulse{to{box-shadow:0 0 28px #ff4dbb88,inset 0 0 20px #ff4dbb44}}
+
+.orbit-item{position:absolute;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #ffb4e3;background:linear-gradient(145deg,#64205d,#230e37);box-shadow:0 0 18px #ff4dbb99;display:flex;align-items:center;justify-content:center;font-size:25px;pointer-events:auto;animation:float 2.5s ease-in-out infinite alternate}
+.item-1{left:calc(50% - 28px);top:-28px}
+.item-2{right:0;top:48px}
+.item-3{right:0;bottom:48px}
+.item-4{left:calc(50% - 28px);bottom:-28px}
+.item-5{left:0;bottom:48px}
+.item-6{left:0;top:48px}
+@keyframes float{to{margin-top:7px}}
+
+.memory-overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:20px;background:#05000fcc;backdrop-filter:blur(8px)}
+.memory-overlay.show{display:flex}
+.memory-card{position:relative;width:100%;max-width:350px;padding:35px 25px;border-radius:25px;text-align:center;color:#ffe6f5;background:radial-gradient(circle at top,#64285c,#25102f 70%);border:1px solid #ff9bd8;box-shadow:0 0 25px #ff4dbb88;animation:cardAppear .4s ease}
+@keyframes cardAppear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.memory-close{position:absolute;top:10px;right:12px;border:0;background:transparent;color:#ffc5e8;font-size:20px;box-shadow:none;padding:5px 10px}
+.memory-emoji{font-size:55px;margin-bottom:15px;animation:beat 1.5s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.memory-card h2{color:#ffb6df;font-size:22px}
+.memory-divider{width:65%;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#ff9bd8,transparent)}
+.memory-card p{font-size:14px;line-height:2;white-space:pre-line;color:#ffe6f5}
+.memory-footer{margin-top:25px;color:#dca6cf;font-size:9px;letter-spacing:3px}
+.music-status{font-size:11px;color:#ffb6df;margin-top:14px}
+
+.intro-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#40143f,#1c0a29 48%,#07030f);transition:opacity 1.2s,visibility 1.2s}
+.intro-overlay.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-stars{position:absolute;inset:0;pointer-events:none}
+.intro-star{position:absolute;width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 10px #ffb6e5;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.7)}}
+
+.intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:20px}
+.intro-tag{color:#ffb9df;font-size:10px;letter-spacing:5px;margin-bottom:20px}
+.intro-heading{font-size:clamp(25px,6vw,43px);color:#ffe0f3;text-shadow:0 0 12px #ff62bd,0 0 35px #ff249e88;margin-bottom:12px}
+.intro-subtitle{color:#e8b9dc;font-size:13px;line-height:1.8;margin-bottom:35px}
+
+.envelope-scene{position:relative;width:270px;height:190px;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+.envelope-glow{position:absolute;width:280px;height:150px;background:#ff4dbb;filter:blur(75px);opacity:.35}
+.envelope-wrap{position:relative;width:230px;height:150px;cursor:pointer;perspective:900px;animation:envelopeFloat 3s ease-in-out infinite;filter:drop-shadow(0 12px 25px #ff36a955)}
+@keyframes envelopeFloat{50%{transform:translateY(-12px) rotate(1deg)}}
+.envelope-back{position:absolute;inset:0;border-radius:7px;background:linear-gradient(145deg,#ffb9e5,#d64a9f)}
+.envelope-pocket{position:absolute;inset:0;overflow:hidden;border-radius:7px;z-index:2}
+.envelope-pocket:before{content:"";position:absolute;bottom:0;left:0;border-left:115px solid #f18ac8;border-right:115px solid #d94a9e;border-top:85px solid transparent}
+.envelope-pocket:after{content:"";position:absolute;bottom:0;left:0;border-left:115px solid transparent;border-right:115px solid transparent;border-bottom:88px solid #ed77bd}
+.envelope-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:100px solid #ffd2ed;transform-origin:top center;transition:transform .9s;z-index:4}
+.envelope-seal{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ec4b9f;border:2px solid #ffe0f2;box-shadow:0 0 15px #ff3ca6;font-size:23px;z-index:5;transition:.4s}
+.envelope-wrap.open .envelope-flap{transform:rotateX(180deg)}
+.envelope-wrap.open .envelope-seal{opacity:0}
+.open-button{padding:15px 32px;border:1px solid #ffc2e8;border-radius:50px;color:white;font-size:14px;background:linear-gradient(120deg,#a52a70,#69235e,#a52a70);box-shadow:0 0 15px #ff4dbb77}
+.intro-bottom{margin-top:25px;color:#dca6cf;font-size:10px;letter-spacing:4px}
+
+/* ดาวประกายเมื่อแตะหน้าจอ */
+.tap-star{position:fixed;z-index:100;pointer-events:none;color:#fff0fb;font-size:20px;text-shadow:0 0 8px #ff8bd9,0 0 20px #ff4dbb;animation:tapStarEffect .9s ease-out forwards}
+@keyframes tapStarEffect{
+0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0deg)}
+100%{opacity:0;transform:translate(-50%,-100px) scale(1.8) rotate(90deg)}
+}
+
+@media(max-width:600px){
+.musicBox{top:10px;right:10px;width:145px;padding:9px}
+.title{top:12%}
+.hint{top:23%}
+.orbit-menu{width:270px;height:270px}
+.orbit-item{width:48px;height:48px;font-size:22px}
+.item-1{left:calc(50% - 24px);top:-24px}
+.item-4{left:calc(50% - 24px);bottom:-24px}
+.buttons{bottom:8%;gap:7px}
+.buttons button{padding:10px 12px;font-size:11px}
+.footer{font-size:8px}
+.envelope-scene{transform:scale(.9)}
+}
+
+
+/* ===== OUR LOVE PUZZLE ===== */
+.puzzle-overlay{display:none;position:fixed;inset:0;z-index:80;overflow-y:auto;padding:24px 12px 40px;text-align:center;background:radial-gradient(circle at top,#42153f,#080311 75%)}
+.puzzle-overlay.show{display:block}
+.puzzle-content{max-width:650px;margin:auto;padding:12px}
+.puzzle-content h2{color:#ffb6df;margin:12px 0;text-shadow:0 0 15px #ff4dbb}
+.puzzle-content p{color:#ffd5ed;font-size:13px;line-height:1.8;margin-bottom:16px}
+.puzzle-board{width:min(88vw,330px);aspect-ratio:928 / 1648;margin:15px auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);border:2px solid #ff9bd8;box-shadow:0 0 25px #ff4dbb88;background:#240d2b}
+.puzzle-slot{border:1px dashed #ffb6df88;position:relative;min-width:0;min-height:0}
+.puzzle-slot.correct{border:1px solid #ff8bd9}
+.puzzle-piece{background-image:url('./couple.jfif');background-size:300% 300%;background-repeat:no-repeat;border:1px solid #ffd1ed;cursor:grab;touch-action:manipulation;box-shadow:0 0 8px #ff4dbb55;user-select:none;-webkit-user-drag:element}
+.puzzle-slot .puzzle-piece{width:100%;height:100%;display:block}
+.puzzle-tray{display:grid;grid-template-columns:repeat(3,minmax(0,90px));justify-content:center;gap:9px;margin:20px auto}
+.puzzle-tray .puzzle-piece{width:100%;aspect-ratio:928 / 1648}
+.puzzle-piece.selected{outline:3px solid #fff;box-shadow:0 0 20px #ff4dbb;transform:scale(.96)}
+.puzzle-message{color:#ffb6df;min-height:25px;font-size:13px;margin:12px}
+.puzzle-win{display:none;margin:20px auto;max-width:330px;animation:appear .6s ease}
+.puzzle-win.show{display:block}
+.puzzle-win img{width:100%;border-radius:20px;border:2px solid pink;box-shadow:0 0 25px #ff4dbb}
+.puzzle-win h2{color:#ffb6df;margin:15px}
+.puzzle-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px}
+.puzzle-hint{color:#e8b9dc;font-size:11px;margin:8px auto}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<div class="title">
+<h1>TO ♡ BEAM</h1>
+<p>ยินดีต้อนรับเข้าจักรวาลของโต้ 💗</p>
+</div>
+<div class="hint">A SPECIAL UNIVERSE MADE FOR YOU</div>
+
+<div class="musicBox">
+<div style="color:#ffcce8;font-size:12px;margin-bottom:8px">🎵 OUR SONG</div>
+<div id="musicStatusTop">รอเปิดของขวัญ 🎵</div>
+<div class="volumeArea">
+<div class="volumeTop">
+<span>🔊 ระดับเสียง</span>
+<span id="volumeValue">40%</span>
+</div>
+<input id="volumeSlider" type="range" min="0" max="100" value="40">
+</div>
+</div>
+
+<div class="orbit-menu" id="orbitMenu">
+<div class="orbit-ring"></div>
+<button class="orbit-item item-1" onclick="showMemory(0)">💗</button>
+<button class="orbit-item item-2" onclick="showMemory(1)">⭐</button>
+<button class="orbit-item item-3" onclick="showMusicMemory()">🎵</button>
+<button class="orbit-item item-4" onclick="showMemory(3)">🌙</button>
+<button class="orbit-item item-5" onclick="showMemory(4)">🧸</button>
+<button class="orbit-item item-6" onclick="showMemory(5)">💌</button>
+</div>
+
+<div class="buttons">
+<button onclick="openPuzzle()">🧩 ต่อภาพของเรา</button>
+<button onclick="openLetter()">💌 จดหมายถึงบีม</button>
+<button onclick="makeHearts()">💗 ส่งหัวใจ</button>
+<button onclick="toggleMusic()">🎵 เล่น / หยุดเพลง</button>
+</div>
+
+<div class="footer">EVERY STAR REMINDS ME OF YOU ✨</div>
+
+<div class="letter" id="letter">
+<h2>จดหมายถึงบีม 💗</h2>
+<p>ถึงบีม 💗
+
+ขอบคุณที่เข้ามาเป็นส่วนหนึ่ง
+ในจักรวาลเล็ก ๆ ของโต้นะ
+
+ทุกวันที่มีบีม
+เป็นอีกวันที่มีความหมาย
+
+ถึงจักรวาลจะกว้างใหญ่แค่ไหน
+ก็ยังมีดาวดวงหนึ่งที่พิเศษเสมอ
+
+และดาวดวงนั้นก็คือบีม ✨
+
+ขอให้บีมมีความสุขในทุก ๆ วัน
+และมีรอยยิ้มอยู่เสมอนะอยู่กะเค้าไปนานๆนะ </p>
+<button onclick="closeLetter()">ปิดจดหมาย ✨</button>
+</div>
+
+<div class="memory-overlay" id="memoryOverlay" onclick="closeMemoryOutside(event)">
+<div class="memory-card">
+<button class="memory-close" onclick="closeMemory()">✕</button>
+<div class="memory-emoji" id="memoryEmoji">💗</div>
+<h2 id="memoryTitle"></h2>
+<div class="memory-divider"></div>
+<p id="memoryText"></p>
+<div class="memory-footer">MADE WITH LOVE FOR BEAM ✨</div>
+<div class="music-status" id="musicStatus"></div>
+</div>
+</div>
+
+<div class="intro-overlay" id="intro">
+<div class="intro-stars" id="introStars"></div>
+<div class="intro-content">
+<div class="intro-tag">✦ A SPECIAL SURPRISE TO LUV BEAM ✦</div>
+<h2 class="intro-heading">A LITTLE GIFT FOR BEAM NA I อ้วน 💗</h2>
+<p class="intro-subtitle">มีของขวัญเล็ก ๆ ที่ตั้งใจทำให้บีม<br>ลองเปิดดูสิ แล้วจะเจออะไรพิเศษ ✨</p>
+
+<div class="envelope-scene">
+<div class="envelope-glow"></div>
+<div class="envelope-wrap" id="envelope" onclick="openGift()">
+<div class="envelope-back"></div>
+<div class="envelope-pocket"></div>
+<div class="envelope-flap"></div>
+<div class="envelope-seal">♥</div>
+</div>
+</div>
+
+<button class="open-button" onclick="openGift()">เปิดของขวัญของบีม ✨</button>
+<div class="intro-bottom">MADE WITH ♥ FOR BEAM</div>
+</div>
+</div>
+
+
+
+<!-- ===== OUR LOVE PUZZLE SCREEN ===== -->
+<div class="puzzle-overlay" id="puzzleOverlay">
+  <div class="puzzle-content">
+    <h2>OUR LOVE PUZZLE 🧩</h2>
+    <p>ลองต่อภาพของเราให้สมบูรณ์สิ 💗</p>
+    <div class="puzzle-board" id="puzzleBoard"></div>
+    <div class="puzzle-message" id="puzzleMessage">เลือกชิ้นส่วน แล้วเลือกช่องที่ต้องการวาง ✨</div>
+    <h3 style="color:#ffb6df">PUZZLE PIECES</h3>
+    <div class="puzzle-hint">แตะชิ้นส่วนหนึ่งชิ้น แล้วแตะช่องที่คิดว่าถูกต้อง หรือจะลากไปวางก็ได้</div>
+    <div class="puzzle-tray" id="puzzleTray"></div>
+    <div class="puzzle-win" id="puzzleWin">
+      <img src="./couple.jfif" alt="Our memory">
+      <h2>YOU COMPLETE MY WORLD 💗</h2>
+      <p>ขอบคุณที่เข้ามาเป็นส่วนหนึ่ง<br>ของจักรวาลเล็ก ๆ ของเรานะ</p>
+    </div>
+    <div class="puzzle-controls">
+      <button onclick="startPuzzle()">🔄 เริ่มใหม่</button>
+      <button onclick="closePuzzle()">ปิดเกม ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- วาง love-song.mp3 ไว้ในโฟลเดอร์เดียวกับ index.html -->
+<audio id="music" src="./love-song.mp3" loop preload="auto"></audio>
+
+<script>
+// ================= GALAXY =================
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let stars = [], dust = [], heart = [], shootingStars = [];
+let time = 0;
+
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  stars = [];
+  dust = [];
+
+  for(let i=0;i<160;i++){
+    stars.push({
+      x:Math.random()*width,
+      y:Math.random()*height,
+      size:Math.random()*1.5+.3,
+      phase:Math.random()*6
+    });
+  }
+
+  for(let i=0;i<350;i++){
+    dust.push({
+      angle:Math.random()*Math.PI*2,
+      radius:Math.random(),
+      size:Math.random()*1.2,
+      speed:Math.random()*.002+.0005
+    });
+  }
+}
+
+function createHeart(){
+  heart = [];
+
+  for(let i=0;i<650;i++){
+    let t = Math.random()*Math.PI*2;
+    let x = 16*Math.pow(Math.sin(t),3);
+    let y = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    let scale = Math.sqrt(Math.random());
+
+    heart.push({
+      x:x*scale,
+      y:y*scale,
+      z:(Math.random()-.5)*9,
+      size:Math.random()*1.3+.5,
+      phase:Math.random()*6
+    });
+  }
+}
+
+function drawStars(){
+  for(const s of stars){
+    let a = .25+.65*(.5+.5*Math.sin(time+s.phase));
+    ctx.fillStyle = `rgba(255,200,240,${a})`;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawGalaxy(){
+  ctx.save();
+  ctx.translate(width/2,height/2);
+  ctx.globalCompositeOperation = "lighter";
+
+  for(const p of dust){
+    p.angle += p.speed;
+    let r = p.radius*Math.min(width,height)*.37;
+
+    ctx.fillStyle = `rgba(255,130,220,${.08+(1-p.radius)*.4})`;
+    ctx.beginPath();
+    ctx.arc(Math.cos(p.angle)*r,Math.sin(p.angle)*r*.35,p.size,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  const glow = ctx.createRadialGradient(0,0,1,0,0,85);
+  glow.addColorStop(0,"#fff");
+  glow.addColorStop(.2,"#ff8bd9");
+  glow.addColorStop(.55,"#e72ba955");
+  glow.addColorStop(1,"transparent");
+
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(0,0,85,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawHeart(){
+  const cx = width/2;
+  const cy = height/2;
+  const rotation = time*.55;
+  const scale = Math.min(width*.009,height*.0065,5.5);
+
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.globalCompositeOperation = "lighter";
+
+  let projected = [];
+
+  for(const p of heart){
+    let x = p.x*Math.cos(rotation)-p.z*Math.sin(rotation);
+    let z = p.x*Math.sin(rotation)+p.z*Math.cos(rotation);
+    let y = p.y*Math.cos(.2)-z*Math.sin(.2);
+
+    z = p.y*Math.sin(.2)+z*Math.cos(.2);
+
+    let perspective = 300/(300+z*scale);
+
+    projected.push({
+      x:x*scale*perspective,
+      y:y*scale*perspective,
+      size:p.size*perspective,
+      alpha:.4+.5*(.5+.5*Math.sin(time*2+p.phase)),
+      z
+    });
+  }
+
+  projected.sort((a,b)=>a.z-b.z);
+
+  for(const p of projected){
+    ctx.fillStyle = `rgba(255,145,220,${p.alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+function createShootingStar(){
+  shootingStars.push({
+    x:Math.random()*width,
+    y:Math.random()*height*.45,
+    vx:Math.random()*7+5,
+    vy:Math.random()*4+2,
+    life:1
+  });
+}
+
+function drawShootingStars(){
+  if(Math.random()<.008 && shootingStars.length<3){
+    createShootingStar();
+  }
+
+  shootingStars = shootingStars.filter(s=>s.life>0);
+
+  for(const s of shootingStars){
+    s.x += s.vx;
+    s.y += s.vy;
+    s.life -= .018;
+
+    ctx.strokeStyle = `rgba(255,180,230,${s.life})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(s.x,s.y);
+    ctx.lineTo(s.x-s.vx*8,s.y-s.vy*8);
+    ctx.stroke();
+  }
+}
+
+function animate(){
+  time += .015;
+  ctx.clearRect(0,0,width,height);
+
+  drawStars();
+  drawGalaxy();
+  drawHeart();
+  drawShootingStars();
+
+  requestAnimationFrame(animate);
+}
+
+// ================= TAP STAR EFFECT =================
+window.addEventListener("pointerdown",function(event){
+  const symbols = ["✦","✧","✨","⋆","★"];
+
+  for(let i=0;i<7;i++){
+    const star = document.createElement("span");
+    star.className = "tap-star";
+    star.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+
+    const offsetX = (Math.random()-.5)*90;
+    const offsetY = (Math.random()-.5)*70;
+
+    star.style.left = (event.clientX+offsetX)+"px";
+    star.style.top = (event.clientY+offsetY)+"px";
+
+    document.body.appendChild(star);
+    setTimeout(()=>star.remove(),1000);
+  }
+});
+
+// ================= HEARTS =================
+function makeHearts(){
+  for(let i=0;i<20;i++){
+    let h = document.createElement("div");
+    h.textContent = "💗";
+
+    h.style.cssText = `
+      position:fixed;
+      left:${Math.random()*100}vw;
+      top:90vh;
+      z-index:60;
+      pointer-events:none;
+      font-size:22px;
+    `;
+
+    document.body.appendChild(h);
+
+    h.animate([
+      {transform:"translateY(0) scale(.5)",opacity:1},
+      {transform:"translateY(-75vh) scale(1.5)",opacity:0}
+    ],{
+      duration:2500+Math.random()*1000
+    });
+
+    setTimeout(()=>h.remove(),3500);
+  }
+}
+
+// ================= LETTER =================
+function openLetter(){
+  document.getElementById("letter").classList.add("show");
+  makeHearts();
+}
+
+function closeLetter(){
+  document.getElementById("letter").classList.remove("show");
+}
+
+// ================= MUSIC =================
+const music = document.getElementById("music");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
+const musicStatus = document.getElementById("musicStatus");
+const musicStatusTop = document.getElementById("musicStatusTop");
+
+music.volume = .4;
+
+function updateMusicStatus(){
+  let status = music.paused ? "เพลงหยุดอยู่ ⏸" : "กำลังเล่นเพลง 🎶";
+
+  if(musicStatus) musicStatus.textContent = status;
+  if(musicStatusTop) musicStatusTop.textContent = status;
+}
+
+volumeSlider.addEventListener("input",function(){
+  music.volume = Number(this.value)/100;
+  volumeValue.textContent = this.value+"%";
+});
+
+function playMusic(){
+  music.play().then(()=>{
+    updateMusicStatus();
+  }).catch((error)=>{
+    console.error("Music playback error:",error);
+    musicStatusTop.textContent = "เล่นเพลงไม่ได้ ตรวจสอบไฟล์เพลง";
+  });
+}
+
+function toggleMusic(){
+  if(music.paused){
+    playMusic();
+  }else{
+    music.pause();
+    updateMusicStatus();
+  }
+}
+
+music.addEventListener("play",updateMusicStatus);
+music.addEventListener("pause",updateMusicStatus);
+
+music.addEventListener("error",function(){
+  musicStatusTop.textContent = "หาไฟล์ love-song.mp3 ไม่เจอ";
+  if(musicStatus) musicStatus.textContent = "ตรวจสอบไฟล์เพลงในโฟลเดอร์";
+});
+
+// ================= MEMORIES =================
+const memories = [
+  {
+    emoji:"💗",
+    title:"A LITTLE LOVE FOR BEAM",
+    text:"บีมเป็นคนพิเศษเสมอนะ 💗\nขอบคุณที่ทำให้วันธรรมดามีความหมาย"
+  },
+  {
+    emoji:"⭐",
+    title:"ดวงดาวของโต้",
+    text:"ถ้าท้องฟ้ามีดาวเป็นล้านดวง\nบีมก็ยังเป็นดาวที่พิเศษที่สุด ✨"
+  },
+  {
+    emoji:"🎵",
+    title:"เพลงที่อยากให้บีม (เค้าใส่เพลงไม่เป็นน่ะะะ)",
+    text:"เพลงนี้อยากให้เป็นเพลงที่ทำให้นึกถึงกัน\nลองฟังเพลงที่เราเลือกไว้ด้วยกันนะ 🎶"
+  },
+  {
+    emoji:"🌙",
+    title:"DREAM WITH YOU NA",
+    text:"ขอให้ทุกคืนของบีมเต็มไปด้วยความสบายใจ\nและทุกเช้าเริ่มต้นด้วยรอยยิ้มนะ 🌙"
+  },
+  {
+    emoji:"🧸",
+    title:"กำลังใจจากโต้นะ",
+    text:"ในวันที่เหนื่อย อย่าลืมพักบ้างนะ\nขอให้ของขวัญชิ้นนี้ทำให้ยิ้มได้ 🧸"
+  },
+  {
+    emoji:"💌",
+    title:"จดหมายลับ",
+    text:"ยังมีเรื่องดี ๆ อีกมากมาย\nที่อยากเก็บไว้เป็นความทรงจำด้วยกัน 💌"
+  }
+];
+
+function showMemory(index){
+  const item = memories[index];
+  if(!item) return;
+
+  document.getElementById("memoryEmoji").textContent = item.emoji;
+  document.getElementById("memoryTitle").textContent = item.title;
+  document.getElementById("memoryText").textContent = item.text;
+  document.getElementById("memoryOverlay").classList.add("show");
+
+  updateMusicStatus();
+  makeHearts();
+}
+
+function closeMemory(){
+  document.getElementById("memoryOverlay").classList.remove("show");
+}
+
+function closeMemoryOutside(e){
+  if(e.target.id==="memoryOverlay") closeMemory();
+}
+
+// กดอิโมจิเพลงเพื่อเปิดการ์ด โดยไม่หยุดเพลง
+function showMusicMemory(){
+  showMemory(2);
+
+  // เล่นเพลงเฉพาะเมื่อเพลงหยุดอยู่เท่านั้น
+  // ถ้าเพลงกำลังเล่นอยู่ จะปล่อยให้เล่นต่อไป
+  if(music.paused){
+    playMusic();
+  }
+}
+
+// ================= INTRO STARS =================
+const introStars = document.getElementById("introStars");
+
+for(let i=0;i<65;i++){
+  const star = document.createElement("div");
+  star.className = "intro-star";
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.animationDelay = Math.random()*3+"s";
+  introStars.appendChild(star);
+}
+
+// ================= OPEN GIFT =================
+let giftOpened = false;
+
+function openGift(){
+  if(giftOpened) return;
+  giftOpened = true;
+
+  // เริ่มเพลงเมื่อผู้เข้าชมกดเปิดของขวัญ
+  playMusic();
+
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(()=>{
+    makeHearts();
+    document.getElementById("intro").classList.add("hide");
+    document.getElementById("orbitMenu").classList.add("active");
+  },700);
+
+  setTimeout(()=>{
+    document.getElementById("intro").style.display = "none";
+  },1900);
+}
+
+// ================= START =================
+window.addEventListener("resize",resize);
+resize();
+createHeart();
+animate();
+
+
+// ================= OUR LOVE PUZZLE =================
+let selectedPiece = null;
+let placedPieces = 0;
+
+function openPuzzle(){
+  document.getElementById('puzzleOverlay').classList.add('show');
+  startPuzzle();
+}
+
+function closePuzzle(){
+  document.getElementById('puzzleOverlay').classList.remove('show');
+}
+
+function startPuzzle(){
+  const board=document.getElementById('puzzleBoard');
+  const tray=document.getElementById('puzzleTray');
+  board.innerHTML='';
+  tray.innerHTML='';
+  selectedPiece=null;
+  placedPieces=0;
+  document.getElementById('puzzleWin').classList.remove('show');
+  document.getElementById('puzzleMessage').textContent='เลือกชิ้นส่วน แล้วเลือกช่องที่ต้องการวาง ✨';
+
+  for(let i=0;i<9;i++){
+    const slot=document.createElement('div');
+    slot.className='puzzle-slot';
+    slot.dataset.index=i;
+    slot.addEventListener('click',()=>placePiece(slot));
+    slot.addEventListener('dragover',e=>e.preventDefault());
+    slot.addEventListener('drop',e=>{
+      e.preventDefault();
+      if(selectedPiece) placePiece(slot);
+    });
+    board.appendChild(slot);
+  }
+
+  const pieces=Array.from({length:9},(_,i)=>i);
+  for(let i=pieces.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [pieces[i],pieces[j]]=[pieces[j],pieces[i]];
+  }
+
+  pieces.forEach(index=>{
+    const piece=document.createElement('div');
+    piece.className='puzzle-piece';
+    piece.dataset.index=index;
+    const x=index%3;
+    const y=Math.floor(index/3);
+    piece.style.backgroundPosition=`${x*50}% ${y*50}%`;
+    piece.draggable=true;
+    piece.addEventListener('click',()=>selectPiece(piece));
+    piece.addEventListener('dragstart',()=>selectPiece(piece));
+    tray.appendChild(piece);
+  });
+}
+
+function selectPiece(piece){
+  if(piece.parentElement.classList.contains('puzzle-slot')) return;
+  if(selectedPiece) selectedPiece.classList.remove('selected');
+  selectedPiece=piece;
+  piece.classList.add('selected');
+  document.getElementById('puzzleMessage').textContent='เลือกช่องที่คิดว่าชิ้นส่วนนี้ควรอยู่ 💗';
+}
+
+function placePiece(slot){
+  if(!selectedPiece || slot.children.length>0) return;
+  const pieceIndex=Number(selectedPiece.dataset.index);
+  const slotIndex=Number(slot.dataset.index);
+  if(pieceIndex!==slotIndex){
+    document.getElementById('puzzleMessage').textContent='ยังไม่ใช่ตำแหน่งนี้ ลองอีกครั้งนะ 💕';
+    return;
+  }
+  slot.appendChild(selectedPiece);
+  selectedPiece.classList.remove('selected');
+  selectedPiece.style.cursor='default';
+  selectedPiece.draggable=false;
+  slot.classList.add('correct');
+  selectedPiece=null;
+  placedPieces++;
+  document.getElementById('puzzleMessage').textContent=`เก่งมาก! ต่อสำเร็จ ${placedPieces}/9 ชิ้น ✨`;
+  if(placedPieces===9){
+    document.getElementById('puzzleMessage').textContent='ต่อภาพสำเร็จแล้ว! 💗';
+    document.getElementById('puzzleWin').classList.add('show');
+    makeHearts();
+    makeHearts();
+  }
+}
+
+</script>
+
+</body>
+</html>
